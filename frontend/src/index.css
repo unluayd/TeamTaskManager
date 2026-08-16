@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* shadcn/ui bilesenleri icin tema tokenlarini tanimlar. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --background: #f4f7f3;
+  --foreground: #18231d;
+  --card: #ffffff;
+  --card-foreground: #18231d;
+  --popover: #ffffff;
+  --popover-foreground: #18231d;
+  --primary: #1e6346;
+  --primary-foreground: #ffffff;
+  --secondary: #e8eee8;
+  --secondary-foreground: #263b2e;
+  --destructive: #c9332c;
+  --destructive-foreground: #ffffff;
+  --muted: #e8eee8;
+  --muted-foreground: #617167;
+  --accent: #e0eee4;
+  --accent-foreground: #163d2a;
+  --border: #d6e0d6;
+  --input: #d6e0d6;
+  --ring: #4c9470;
+  --radius: 0.5rem;
+}
+
+/* Varsayilan sayfa zemini ve metin olculerini tanimlar. */
+* {
+  border-color: var(--border);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Georgia, "Times New Roman", serif;
+}

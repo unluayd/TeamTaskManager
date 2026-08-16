@@ -1,0 +1,13 @@
+# Node.js tarafindan indirilen paketler yeniden kurulabilir oldugu icin izlenmez.
+backend/node_modules/
+frontend/node_modules/
+
+# Yerel Python araci icin olusturulan sanal ortam depoya eklenmez.
+.venv/
+
+# Yerel ortam degiskenleri gizli veya makineye ozeldir.
+backend/.env
+frontend/.env
+
+# Gelistirme araclarinin olusturdugu gecici gunluk dosyalari izlenmez.
+npm-debug.log*

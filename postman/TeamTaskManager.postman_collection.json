@@ -1,0 +1,102 @@
+{
+  "info": {
+    "_postman_id": "624f3981-e72b-4617-a2aa-68f8a4a25f16",
+    "name": "Team Task Manager API",
+    "description": "Team Task Manager CRUD, gelismis sorgu ve raporlama test koleksiyonu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "taskId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sistem",
+      "item": [
+        {
+          "name": "API Durumu",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zorunlu CRUD",
+      "item": [
+        {
+          "name": "1 - Gorev Olustur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('201 Created donmeli', function () {", 
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set('taskId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman CRUD testi\",\n  \"description\": \"Teslim icin CRUD endpointlerini dogrula.\",\n  \"priority\": \"high\",\n  \"assignee\": \"Musa\",\n  \"status\": \"pending\"\n}"
+            },
+            "url": "{{baseUrl}}/tasks"
+          }
+        },
+        {
+          "name": "2 - Gorevleri Listele",
+          "request": { "method": "GET", "url": "{{baseUrl}}/tasks" }
+        },
+        {
+          "name": "3 - Gorev Detayi",
+          "request": { "method": "GET", "url": "{{baseUrl}}/tasks/{{taskId}}" }
+        },
+        {
+          "name": "4 - Gorev Guncelle",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"completed\",\n  \"priority\": \"low\"\n}" },
+            "url": "{{baseUrl}}/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "5 - Gorev Sil",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/tasks/{{taskId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Gelismis Ozellikler",
+      "item": [
+        { "name": "Validation Hatasi", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Eksik veri\"\n}" }, "url": "{{baseUrl}}/tasks" } },
+        { "name": "Duruma Gore Filtrele", "request": { "method": "GET", "url": "{{baseUrl}}/tasks?status=completed" } },
+        { "name": "Oncelige Gore Filtrele", "request": { "method": "GET", "url": "{{baseUrl}}/tasks?priority=high" } },
+        { "name": "Anahtar Kelime ile Ara", "request": { "method": "GET", "url": "{{baseUrl}}/tasks/search?keyword=backend" } },
+        { "name": "Sorumluya Gore Listele", "request": { "method": "GET", "url": "{{baseUrl}}/tasks/assignee/Musa" } },
+        { "name": "Sayfalama", "request": { "method": "GET", "url": "{{baseUrl}}/tasks?page=1&limit=1" } }
+      ]
+    },
+    {
+      "name": "Raporlar",
+      "item": [
+        { "name": "Tamamlanan Gorev Sayisi", "request": { "method": "GET", "url": "{{baseUrl}}/reports/completed" } },
+        { "name": "Bekleyen Gorev Sayisi", "request": { "method": "GET", "url": "{{baseUrl}}/reports/pending" } },
+        { "name": "Genel Ozet", "request": { "method": "GET", "url": "{{baseUrl}}/reports/summary" } }
+      ]
+    }
+  ]
+}
