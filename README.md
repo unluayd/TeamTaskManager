@@ -1,6 +1,6 @@
 # Team Task Manager
 
-Team Task Manager, yazilim ekiplerinin gorevlerini merkezi olarak yonetmesi icin gelistirilmis full-stack bir gorev ve proje yonetim uygulamasidir. Uygulama; REST API, modern web arayuzu, gorev takibi, filtreleme ve temel raporlama yeteneklerini tek projede birlestirir.
+Team Task Manager, yazilim ekiplerinin gorevlerini merkezi olarak yonetmesi icin gelistirilmis full-stack bir gorev ve proje yonetim uygulamasidir. Uygulama; REST API, modern web arayuzu, gorev takibi, filtreleme, arama, sayfalama ve raporlama gibi ozelliklerle ekiplerin is akisini duzenlemeyi hedefler.
 
 ## Proje Yapisi
 
@@ -78,7 +78,7 @@ cd frontend
 npm run build
 ```
 
-API testleri icin [Postman koleksiyonunu](postman/TeamTaskManager.postman_collection.json) Postman'e import edin. Koleksiyonun `baseUrl` degiskeni varsayilan olarak `http://localhost:5000/api` degerine sahiptir.
+API testleri icin [Postman koleksiyonunu](postman/TeamTaskManager.postman_collection.json) Postman'e import edin. Koleksiyonun `baseUrl` degiskeni varsayilan olarak `http://localhost:5000/api` degerini kullanir.
 
 ## Test Ekran Goruntuleri
 
